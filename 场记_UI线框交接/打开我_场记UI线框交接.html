@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场记 UI 线框交接</title>
+<style>
+:root{--ink:#15110d;--bg:#fbf9f6;--pri:#cc7f44;--sec:#edb488;--acc:#f79b55;--line:#d8d1c8}
+*{box-sizing:border-box}
+body{margin:0;background:#efeae4;color:var(--ink);font-family:"STFangsong","FangSong","华文仿宋",serif}
+.en{font-family:"Times New Roman",Times,serif}
+header.app{padding:20px 24px 8px}
+header.app h1{margin:0 0 6px;font-size:28px;font-weight:500}
+header.app p{margin:0;max-width:880px;line-height:1.6}
+.wrap{display:grid;grid-template-columns:160px 340px minmax(240px,1fr);gap:20px;padding:16px 24px 32px}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{text-align:left;border:1px solid #c8c2ba;background:var(--bg);padding:8px 10px;font:inherit;cursor:pointer}
+nav button.on{border-color:var(--ink);background:var(--sec)}
+.phone{width:320px;border:2px solid var(--ink);background:var(--bg);min-height:640px;display:flex;flex-direction:column}
+.page{display:none;flex-direction:column;min-height:640px;flex:1}
+.page.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ink)}
+.body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.box,.hint{border:1px dashed #8a8178;padding:8px;font-size:13px}
+.hint{margin:8px 12px}
+.tools,.chips,.actions,.thumbs,.strip,.filters{display:flex;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.tools span,.chips span,.thumbs span,.strip span,.filters span{border:1px solid var(--ink);padding:4px 8px;font-size:12px}
+.view{margin:8px 12px;border:1px solid var(--ink);background:#e7e2dc;min-height:280px;display:flex;align-items:center;justify-content:center}
+.view.short{min-height:160px}
+.view.dark{background:#3a342e;color:var(--bg);min-height:430px}
+.shootbar{display:flex;justify-content:space-around;align-items:center;padding:10px}
+.rec{width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:var(--acc);font-size:22px}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);text-align:center;font-size:13px}
+.tabs span{padding:10px 0}
+.tabs .on{background:var(--sec)}
+.row,.task,.profile{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.task{grid-template-columns:24px 1fr auto}
+.cover{width:56px;height:56px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;background:#e7e2dc}
+.row p,.task p,.profile p{margin:2px 0 0;font-size:12px}
+button,input,textarea{font:inherit}
+.pri,.body>button,.line{border:1px solid var(--ink);background:#fff;padding:8px;cursor:pointer}
+.pri{background:var(--pri)}
+.txt{border:0;background:transparent;cursor:pointer}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+input,textarea{border:1px solid var(--ink);padding:6px;background:#fff}
+textarea{min-height:64px;resize:none}
+aside{background:var(--bg);border:1px solid var(--ink);padding:16px;min-height:640px}
+aside h2{margin:0 0 8px;font-size:20px;font-weight:500}
+aside h3{margin:16px 0 6px;font-size:16px;font-weight:500}
+aside ul{margin:0;padding-left:18px;line-height:1.6}
+.note{margin-top:12px;font-size:13px;line-height:1.6}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.phone{width:100%;max-width:360px}}
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>场记 UI 线框交接</h1>
+  <p>低保真结构稿。左侧选页，中间看手机线框，右侧看按钮和跳转。默认打开拍摄页。登录可跳过。</p>
+</header>
+<div class="wrap">
+  <nav id="nav">
+    <button type="button" data-page="privacy">隐私说明</button>
+    <button type="button" data-page="shoot" class="on">拍摄</button>
+    <button type="button" data-page="shooting">拍摄中</button>
+    <button type="button" data-page="library">素材库</button>
+    <button type="button" data-page="editclip">素材编辑</button>
+    <button type="button" data-page="play">片段播放</button>
+    <button type="button" data-page="intent">场记说明</button>
+    <button type="button" data-page="list">场记清单</button>
+    <button type="button" data-page="send">分析确认</button>
+    <button type="button" data-page="preview">预览编辑</button>
+    <button type="button" data-page="export">导出确认</button>
+    <button type="button" data-page="me">我的</button>
+    <button type="button" data-page="login">登录</button>
+  </nav>
+  <div class="phone">
+    <section class="page" data-page="privacy">
+      <div class="top">场记</div>
+      <div class="body">
+        <h2>使用前说明</h2>
+        <div class="box">素材保存在本机。需要发出去的文字和画面，会先问你。</div>
+        <div class="box">人脸只判断画面里有没有人，不做身份识别。</div>
+        <button type="button" class="pri">同意并继续</button>
+        <button type="button" class="txt">暂不使用</button>
+      </div>
+    </section>
+    <section class="page on" data-page="shoot">
+      <div class="top">拍摄</div>
+      <div class="hint">作品细节 · 靠近到纹理看清再停</div>
+      <div class="tools"><span>滤镜</span><span>贴纸</span></div>
+      <div class="view">取景预览</div>
+      <div class="shootbar"><button type="button">相册</button><button type="button" class="rec">●</button><button type="button">翻转</button></div>
+      <div class="tabs"><span>素材库</span><span>场记</span><span class="on">拍摄</span><span>我的</span></div>
+    </section>
+    <section class="page" data-page="shooting">
+      <div class="top">拍摄中 <span class="en">0:08</span></div>
+      <div class="hint">录制中不切换底栏</div>
+      <div class="view dark">取景预览</div>
+      <div class="shootbar"><span></span><button type="button" class="rec">■</button><span></span></div>
+    </section>
+    <section class="page" data-page="library">
+      <div class="top">素材库 <span>导入</span></div>
+      <div class="filters"><span>全部分组</span><span>标签</span></div>
+      <article class="row"><div class="cover">首帧</div><div><strong>展台全貌</strong><p>全景 · 招新现场</p><p>人比较多，作品在左边</p></div><button type="button">设置</button></article>
+      <article class="row"><div class="cover">首帧</div><div><strong>作品纹理</strong><p>细节 · 偏暗</p><p>靠近桌面拍到的近景</p></div><button type="button">设置</button></article>
+      <article class="row"><div class="cover">首帧</div><div><strong>片段 3</strong><p>未整理 · <span class="en">0:12</span></p><p>现场拍摄</p></div><button type="button">设置</button></article>
+      <div class="tabs"><span class="on">素材库</span><span>场记</span><span>拍摄</span><span>我的</span></div>
+    </section>
+    <section class="page" data-page="editclip">
+      <div class="top">返回　编辑片段　保存</div>
+      <div class="body">
+        <div class="view short">封面 / 预览</div>
+        <label>标题 <input value="作品纹理" readonly></label>
+        <div class="chips"><span>细节</span><span>作品</span><span>+</span></div>
+        <label>分组 <input value="招新现场" readonly></label>
+        <label>描述 <textarea readonly>靠近桌面拍到的近景</textarea></label>
+        <div class="filters"><span>入点 <span class="en">0:01</span></span><span>出点 <span class="en">0:08</span></span></div>
+        <button type="button" class="txt">删除这条</button>
+      </div>
+    </section>
+    <section class="page" data-page="play">
+      <div class="top">返回　作品纹理</div>
+      <div class="view">原片播放</div>
+      <div class="body">
+        <button type="button" class="pri">用这段</button>
+        <button type="button">不用</button>
+        <button type="button">编辑</button>
+      </div>
+    </section>
+    <section class="page" data-page="intent">
+      <div class="top">场记 <span>快速</span></div>
+      <div class="body">
+        <p>说说你要拍什么</p>
+        <textarea readonly>我在拍摄影社招新。剪半分钟。想突出作品。</textarea>
+        <button type="button">按住说话</button>
+        <div class="chips"><span>摄影社招新</span><span>约 30 秒</span><span>作品</span></div>
+        <div class="box">建议先拍：走近展台，从整幅作品拍到纹理。</div>
+        <button type="button" class="pri">生成清单</button>
+        <button type="button">先去拍</button>
+      </div>
+      <div class="tabs"><span>素材库</span><span class="on">场记</span><span>拍摄</span><span>我的</span></div>
+    </section>
+    <section class="page" data-page="list">
+      <div class="top">摄影社招新 <span class="en">已勾 2/4</span></div>
+      <p class="hint">作品 · 按内容推荐</p>
+      <div class="box" style="margin:8px 12px">还缺作品纹理，现在还能补拍</div>
+      <article class="task"><span>☑</span><div><strong>展台全貌</strong><p>已用</p></div><button type="button">查看</button></article>
+      <article class="task"><span>☑</span><div><strong>作品全貌</strong><p>已用</p></div><button type="button">换一段</button></article>
+      <article class="task"><span>☐</span><div><strong>作品细节</strong><p>未拍</p></div><button type="button">去拍</button></article>
+      <article class="task"><span>☐</span><div><strong>观众观看</strong><p>未拍</p></div><button type="button">选片</button></article>
+      <div class="actions"><button type="button">已撤场</button><button type="button" class="pri">预览</button></div>
+      <div class="tabs"><span>素材库</span><span class="on">场记</span><span>拍摄</span><span>我的</span></div>
+    </section>
+    <section class="page" data-page="send">
+      <div class="top">返回　分析确认</div>
+      <div class="body">
+        <p>将发送 4 张缩略图，约 <span class="en">240 KB</span></p>
+        <div class="thumbs"><span>帧1</span><span>帧2</span><span>帧3</span><span>帧4</span></div>
+        <div class="box">用途：给清单找候选。可撤回后续发送。</div>
+        <button type="button" class="pri">允许本批</button>
+        <button type="button">减少帧数</button>
+        <button type="button">只用文字，不发图</button>
+      </div>
+    </section>
+    <section class="page" data-page="preview">
+      <div class="top">返回　预览　导出</div>
+      <div class="view short">成片画面</div>
+      <div class="body">
+        <button type="button">播放</button>
+        <label>标题 <input value="摄影社招新" readonly></label>
+        <div class="strip"><span>全貌</span><span>细节</span><span>观看</span></div>
+        <div class="actions"><button type="button">换片</button><button type="button">裁剪</button><button type="button">锁定</button></div>
+        <p>当前 <span class="en">18</span> 秒</p>
+      </div>
+    </section>
+    <section class="page" data-page="export">
+      <div class="top">返回　导出确认</div>
+      <div class="body">
+        <div class="box">未完成：观众观看</div>
+        <div class="box">实际时长：18 秒</div>
+        <div class="box">警告：作品纹理偏暗，已强制采用</div>
+        <div class="box">标题：摄影社招新 · 竖屏 · 原声</div>
+        <button type="button" class="pri">确认保存到相册</button>
+        <button type="button">回去改</button>
+      </div>
+    </section>
+    <section class="page" data-page="me">
+      <div class="top">我的</div>
+      <div class="body">
+        <div class="profile"><div class="cover">头像</div><div><strong>未登录</strong><p>不登录也能拍和导出</p></div></div>
+        <button type="button" class="pri">登录</button>
+        <button type="button">暂不登录</button>
+        <button type="button" class="line">皮肤</button>
+        <button type="button" class="line">安全与权限</button>
+        <button type="button" class="line">授权管理</button>
+        <button type="button" class="line">清缓存</button>
+        <button type="button" class="line">清除应用内数据</button>
+        <button type="button" class="line">版本与隐私</button>
+      </div>
+      <div class="tabs"><span>素材库</span><span>场记</span><span>拍摄</span><span class="on">我的</span></div>
+    </section>
+    <section class="page" data-page="login">
+      <div class="top">返回　登录场记</div>
+      <div class="body">
+        <label>账号 <input placeholder="手机号或账号" readonly></label>
+        <label>密码 <input placeholder="密码或验证码" readonly></label>
+        <button type="button" class="pri">登录</button>
+        <button type="button">暂不登录，先去拍</button>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <h2 id="title">拍摄</h2>
+    <h3>本页按钮</h3>
+    <ul id="btns"></ul>
+    <h3>跳转</h3>
+    <ul id="jumps"></ul>
+    <p class="note" id="note"></p>
+  </aside>
+</div>
+<script>
+const info = {
+  privacy:{title:"隐私说明",btns:["同意并继续","暂不使用"],jumps:["同意并继续 → 拍摄页","暂不使用 → 停在本页"],note:"首次启动出现。本页不显示底栏，也不要求登录。"},
+  shoot:{title:"拍摄",btns:["录制","相册","翻转","滤镜","贴纸"],jumps:["录制 → 拍摄中","相册 → 系统选片后进入素材库","从场记进来时，停录后可回到场记确认"],note:"默认首页。已授权直接拍。相机拒绝后仍保留相册入口。"},
+  shooting:{title:"拍摄中",btns:["停止"],jumps:["停止 → 写入素材库","从场记进来 → 回到该条确认"],note:"录制中隐藏底栏，不弹分析、模式、登录或补拍。"},
+  library:{title:"素材库",btns:["导入","筛选","设置","点封面播放"],jumps:["设置 → 素材编辑","封面或标题 → 片段播放","从场记选片进来时，右侧改为用这条"],note:"左侧封面取第一帧，右侧显示名称、标签和一句话描述。"},
+  editclip:{title:"素材编辑",btns:["保存","返回","添加标签","选择分组","删除这条"],jumps:["保存或返回 → 素材库"],note:"可改标题、标签、分组、描述和入出点。删除导入条目不删相册原件。"},
+  play:{title:"片段播放",btns:["用这段","不用","编辑"],jumps:["用这段 → 回场记并绑定","编辑 → 素材编辑"],note:"从场记看这段进来时，主按钮是用这段和不用。"},
+  intent:{title:"场记说明",btns:["按住说话","改三个标签","生成清单","先去拍","切换快速或性能"],jumps:["生成清单 → 场记清单","先去拍 → 拍摄"],note:"一个输入框即可。没说时长时显示按内容推荐。"},
+  list:{title:"场记清单",btns:["去拍","选片","用这段","跳过","已撤场","预览"],jumps:["去拍 → 拍摄并带上该条提示","选片 → 素材库选择态","预览 → 预览编辑"],note:"做完一项打一个勾。未勾完仍可预览导出。"},
+  send:{title:"分析确认",btns:["允许本批","减少帧数","只用文字，不发图"],jumps:["允许后回清单等待候选","拒绝后回清单，改为人工选片"],note:"只在性能模式出现。发送前必须看到缩略图和流量。"},
+  preview:{title:"预览编辑",btns:["播放","换片","裁剪","锁定","导出"],jumps:["换片 → 素材库选择态","导出 → 导出确认"],note:"可改标题、调序、换片。预览能播不等于已经导出。"},
+  export:{title:"导出确认",btns:["确认保存到相册","回去改","失败后重试或改用 720p"],jumps:["回去改 → 预览编辑","成功后可用系统相册播放"],note:"导出前汇总未完成项、时长和警告。"},
+  me:{title:"我的",btns:["登录","暂不登录","皮肤","安全与权限","授权管理","清缓存","清除应用内数据"],jumps:["登录 → 登录页","暂不登录 → 留在本页，主流程可用"],note:"未登录不锁拍摄、素材库、场记和导出。"},
+  login:{title:"登录",btns:["登录","暂不登录，先去拍"],jumps:["登录成功 → 我的","暂不登录，先去拍 → 拍摄"],note:"启动时不强制进入本页。"}
+};
+function show(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.dataset.page===name));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===name));
+  const d=info[name];
+  document.getElementById("title").textContent=d.title;
+  document.getElementById("btns").innerHTML=d.btns.map(x=>"<li>"+x+"</li>").join("");
+  document.getElementById("jumps").innerHTML=d.jumps.map(x=>"<li>"+x+"</li>").join("");
+  document.getElementById("note").textContent=d.note;
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+show("shoot");
+</script>
+</body>
+</html>

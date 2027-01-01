@@ -1,0 +1,18 @@
+Applications Graphics Acceleration Info:
+Uptime: 964258751 Realtime: 1969144793
+
+** Graphics info for pid 19793 [cn.changji.studio] **
+
+Stats since: 963923251960362ns
+Total frames rendered: 6976
+Janky frames: 64 (0.92%)
+Janky frames (legacy): 510 (7.31%)
+50th percentile: 6ms
+90th percentile: 10ms
+95th percentile: 16ms
+99th percentile: 61ms
+Number Missed Vsync: 3
+Number High input latency: 11708
+Number Slow UI thread: 31
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 39

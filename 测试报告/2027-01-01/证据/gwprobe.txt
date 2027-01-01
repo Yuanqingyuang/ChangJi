@@ -1,0 +1,2 @@
+{'requestId': 'qa01', 'candidates': [{'reason': '红队以三比二夺冠', 'assetId': 'a', 'taskId': 'A', 'frameIds': ['f']}]}
+Empty tasks rejected

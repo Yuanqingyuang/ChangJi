@@ -1,0 +1,6 @@
+12-29 01:07:09.911 12941 12941 D MediaPlayerWrapper: MediaPlayer#onPrepared.
+12-29 01:07:09.911 12941 12941 D GalleryVideoView: onPrepared: mTargetState 3
+12-29 01:07:09.911 12941 12941 D ~2021-0331~com.miui.mediaviewer: [ LocalplayerFragment ] onPrepared: false
+12-29 01:07:09.911 12941 12941 D ~2021-0331~com.miui.mediaviewer: [ LocalplayerFragment ] onPrepared getDuration : 6847
+12-29 01:07:17.030 12941 12941 D MediaPlayerWrapper: MediaPlayer#onCompletion.
+12-29 01:07:17.030 12941 12941 D GalleryVideoView: onCompletion: 

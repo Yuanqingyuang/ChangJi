@@ -1,0 +1,40 @@
+﻿环境,套件,方法,结果
+Android JVM,CoreTest,orderConstraints,通过
+Android JVM,CoreTest,silenceIsNotVoice,通过
+Android JVM,CoreTest,localVoiceAndSubtitle,通过
+Android JVM,CoreTest,requestVersionsAndWindows,通过
+Android JVM,CoreTest,disconnected,通过
+Android JVM,CoreTest,unorderedIntent,通过
+Android JVM,CoreTest,sourceTime,通过
+Android JVM,CoreTest,overlap,通过
+Android JVM,CoreTest,substituteIsNotProof,通过
+Android JVM,CoreTest,skipsAndRecovery,通过
+Android JVM,CoreTest,renamedShotNeverDuplicatesId,通过
+Android JVM,CoreTest,cutSuggestionsDoNotSplitSteadyShot,通过
+Android JVM,CoreTest,splitMerge,通过
+Android JVM,CoreTest,privacy,通过
+Android JVM,CoreTest,batchRequiresAvailableCandidates,通过
+Android JVM,CoreTest,cases,通过
+Android JVM,CoreTest,locks,通过
+Android JVM,CoreTest,evidence,通过
+Android JVM,CoreTest,replanKeepsDecisions,通过
+Android JVM,CoreTest,chinese,通过
+Android JVM,CoreTest,lockIdentity,通过
+Android JVM,CoreTest,undoKeepsState,通过
+Android JVM,CoreTest,durationNotRequested,通过
+Android JVM,CoreTest,eighteen,通过
+Android JVM,CoreTest,invalidSelection,通过
+Android JVM,DeviceTest,deletionAndRecovery,通过
+Android JVM,DeviceTest,compositionConfiguration,通过
+Android JVM,DeviceTest,firstLaunch,通过
+Android JVM,DeviceTest,migrateFirstDraftSchema,通过
+Python,Contract,test_budget,通过
+Python,Contract,test_evidence,通过
+Python,Contract,test_frames,通过
+Python,Contract,test_http_round_trip,通过
+Python,Contract,test_order,通过
+Python,Contract,test_project_limits,通过
+Python,Contract,test_revisions,通过
+Python,Contract,test_text,通过
+Python,Contract,test_voice,通过
+Python,Contract,test_window,通过

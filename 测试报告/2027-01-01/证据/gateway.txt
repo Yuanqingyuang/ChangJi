@@ -1,0 +1,15 @@
+test_budget (test_gateway.Contract.test_budget) ... ok
+test_evidence (test_gateway.Contract.test_evidence) ... ok
+test_frames (test_gateway.Contract.test_frames) ... ok
+test_http_round_trip (test_gateway.Contract.test_http_round_trip) ... ok
+test_order (test_gateway.Contract.test_order) ... ok
+test_project_limits (test_gateway.Contract.test_project_limits) ... ok
+test_revisions (test_gateway.Contract.test_revisions) ... ok
+test_text (test_gateway.Contract.test_text) ... ok
+test_voice (test_gateway.Contract.test_voice) ... ok
+test_window (test_gateway.Contract.test_window) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.560s
+
+OK

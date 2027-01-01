@@ -1,0 +1,4 @@
+12-29 01:11:47.745 12941 12941 D MediaPlayerWrapper: MediaPlayer#onPrepared.
+12-29 01:11:47.745 12941 12941 D ~2021-0331~com.miui.mediaviewer: [ LocalplayerFragment ] onPrepared getDuration : 6949
+12-29 01:11:54.916 12941 12941 D MediaPlayerWrapper: MediaPlayer#onCompletion.
+12-29 01:11:54.916 12941 12941 D GalleryVideoView: onCompletion: 

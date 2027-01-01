@@ -1,0 +1,16 @@
+buildscript {
+    repositories {
+        google { content { includeGroupByRegex 'androidx.*'; includeGroupByRegex 'com[.]android.*'; includeGroupByRegex 'com[.]google[.]android.*'; includeGroup 'com.google.testing.platform' } }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.9.2'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.20'
+        classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.1.20'
+        classpath 'com.google.devtools.ksp:symbol-processing-gradle-plugin:2.1.20-1.0.32'
+    }
+}
+wrapper {
+    gradleVersion = '8.11.1'
+    distributionSha256Sum = 'f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6'
+}

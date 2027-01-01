@@ -1,0 +1,109 @@
+﻿场记 0.1.0 · 2027-01-01 · Android 本机测试
+原有套件和扩展探针分批运行。探针 PASS 代表观察值与记录一致，其中包括对已知异常的复现。
+
+cn.changji.studio.AuditProbe  14 项
+  PASS  q05_split
+  PASS  q13_missingShot
+  PASS  q07_oldName
+  PASS  q08_reselect
+  PASS  q01_clock
+  PASS  q12_judgement
+  PASS  q10_emptyTasks
+  PASS  q09_evidence
+  PASS  q06_replan
+  PASS  q03_decimal
+  PASS  q11_subsecond
+  PASS  q02_half
+  PASS  q04_merge
+  PASS  q14_replanMerged
+
+
+cn.changji.studio.AuditScreen  5 项
+  PASS  u04_closing
+  PASS  u03_back
+  PASS  u05_landscape
+  PASS  u01_override
+  PASS  u02_renameLost
+允许使用相机 Rect.fromLTRB(28.0, 135.0, 612.0, 153.0) displayed=true
+从相册导入 Rect.fromLTRB(0.0, 0.0, 0.0, 0.0) displayed=false
+相册 Rect.fromLTRB(36.0, 195.0, 66.0, 220.0) displayed=true
+拍摄 Rect.fromLTRB(320.0, 241.0, 480.0, 315.0) displayed=true
+shutter Rect.fromLTRB(281.0, 195.0, 359.0, 220.0)
+root Rect.fromLTRB(0.0, 0.0, 640.0, 320.0)
+
+
+cn.changji.studio.CoreTest  25 项
+  PASS  orderConstraints
+  PASS  silenceIsNotVoice
+  PASS  localVoiceAndSubtitle
+  PASS  requestVersionsAndWindows
+  PASS  disconnected
+  PASS  unorderedIntent
+  PASS  sourceTime
+  PASS  overlap
+  PASS  substituteIsNotProof
+  PASS  skipsAndRecovery
+  PASS  renamedShotNeverDuplicatesId
+  PASS  cutSuggestionsDoNotSplitSteadyShot
+  PASS  splitMerge
+  PASS  privacy
+  PASS  batchRequiresAvailableCandidates
+  PASS  cases
+  PASS  locks
+  PASS  evidence
+  PASS  replanKeepsDecisions
+  PASS  chinese
+  PASS  lockIdentity
+  PASS  undoKeepsState
+  PASS  durationNotRequested
+  PASS  eighteen
+  PASS  invalidSelection
+
+
+cn.changji.studio.DeviceTest  4 项
+  PASS  deletionAndRecovery
+  PASS  compositionConfiguration
+  PASS  firstLaunch
+  PASS  migrateFirstDraftSchema
+
+
+混跑时 firstLaunch 失败摘录
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '欢迎使用场记' (ignoreCase: false))
+
+混跑时 firstLaunch 失败摘录
+java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '还没有素材' (ignoreCase: false))
+
+说明：补充测试的最初夹具也做过两项纠正。拆分后原任务正确保留改名，q05 已改为正向断言。u02 从素材库进入编辑后再测返回，避免把直接从相机进入的脚本误当成素材库入口。
+Lint 结果：No issues found.
+
+图形统计采样 1，进程 19793，累计 6104 帧，26 帧卡顿，P95 16 ms，P99 61 ms。采样 2 见 gfx.txt。
+两次采样期间包含输入法、搜索、预览及导出确认操作，未重置计数器。
+
+复跑方法（在工程副本的 ChangJi 下）
+将 AuditScreen.kt 和 AuditProbe.kt 放入 app/src/test/java/cn/changji/studio/。先执行原套件，再单独启动一次补充测试。
+gradlew.bat :app:testDebugUnitTest --tests "*CoreTest" --tests "*DeviceTest" :app:lintDebug :app:assembleDebugAndroidTest
+gradlew.bat :app:testDebugUnitTest --tests "*AuditProbe" --tests "*AuditScreen"
+在 gateway 下运行 python -m unittest -v。网关附加检查只调用本地校验函数，不需要联网凭据。
+本机使用 JDK 21、Gradle 8.11.1 和既有依赖缓存，附加 --offline -PlocalRobo。
+
+本次定位的文件摘要
+824d2af40e52d028559ebcdbfb445217c4cf57bb01f2e5da8c2f4558330dbd0b  ChangJi/app/build.gradle
+365c8f238c1898bb177d29da04c6fe14c93ba300da796f0b1ac2387e2ab3d903  ChangJi/app/src/androidTest/java/cn/changji/studio/CameraExportTest.kt
+ecf70d562f08ccf81031ab6591dd2edf989cbfeccb848028b3432ea07ffbbb05  ChangJi/app/src/main/java/cn/changji/studio/Captions.kt
+31910d7abb0874401bb36d2896feba3c047b733530722e7b5ec6596792d2f04f  ChangJi/app/src/main/java/cn/changji/studio/Capture.kt
+d1feb6802fac6e1ce0397f8dad6ce385b81f3f97208a8871ddff50b0b67865dc  ChangJi/app/src/main/java/cn/changji/studio/Edit.kt
+882f426d10d7148a287434c86984d6fc7c1bb040dcc475b861609c12cb37171a  ChangJi/app/src/main/java/cn/changji/studio/Gateway.kt
+6443762633dc6dcdc2f28dfe4fd503b65c01205366239553e643332ed7a0d3a5  ChangJi/app/src/main/java/cn/changji/studio/MainActivity.kt
+a5b073774b81ed8eec81f74a1c8b42886b6852c2c6207b371179963ddba75c04  ChangJi/app/src/main/java/cn/changji/studio/Media.kt
+44b0e6aa1ddce4dc1fe45cc9815d988d5f1821a12c1235a44a1bea5eda518f95  ChangJi/app/src/main/java/cn/changji/studio/Model.kt
+c1fb3c972e71c2fd19b2a6c92e3f5f09cfff6895f724e834f97be55244137f20  ChangJi/app/src/main/java/cn/changji/studio/Notes.kt
+98847fd04bbcd526019676eaf10885ff6e44dbe78b6fb7ee0c76fff04253facb  ChangJi/app/src/main/java/cn/changji/studio/Planner.kt
+9dec0e0b3a5a4deca6f6135cf7abec6cfcf9eba72ea679d5123917410c386400  ChangJi/app/src/main/java/cn/changji/studio/Profile.kt
+bab0d67429f2a16e7948e584e883e83ffc82d102456708114606960484e2b858  ChangJi/app/src/main/java/cn/changji/studio/Speech.kt
+0af3905c4bade3ff72549b892096db3b06238319c36ddf7af6a91791a66607cb  ChangJi/app/src/main/java/cn/changji/studio/Storage.kt
+7df094ab8a695f178ddbda8fa94c25741595d6a8b6dd9f885b5d0521a679779a  ChangJi/app/src/main/java/cn/changji/studio/Studio.kt
+de88624790394d87ee1acf838c979cad16e04ed11a521fa2b6f3e60729d487a0  ChangJi/app/src/test/java/cn/changji/studio/DeviceTest.kt
+1ee032d8c7fca490b8ab91952361bcb28bdd3b56d33ecf010bf68fc216a2bb6f  ChangJi/gateway/server.py
+aac899e542216ab05d5be6adfccf11dfca5785dc1b29e9daf178b86cf83d390c  ChangJi/gateway/voice.py

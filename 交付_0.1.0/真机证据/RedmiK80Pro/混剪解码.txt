@@ -1,0 +1,12 @@
+MediaStore 1000012981 bytes 6758465 PyAV 19.2.0
+duration us 7370907
+AAC decoded frames 318 Hz 44100 channels 2 first s 0.0 last s 7.34766439909297
+0.2 3.2 s RMS 0.0 peak 0.0
+4.4 7.2 s RMS 0.00438384 peak 0.25495696
+H.264 decoded frames 220 last s 7.314155555555556
+MediaStore 1000012982 bytes 6308746 PyAV 19.2.0
+duration us 7463810
+AAC decoded frames 322 Hz 44100 channels 2 first s 0.0 last s 7.440544217687075
+0.2 3.2 s RMS 0.0 peak 0.0
+4.4 7.2 s RMS 0.00723521 peak 0.05725756
+H.264 decoded frames 222 last s 7.3833
